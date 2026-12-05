@@ -885,24 +885,374 @@ int vm_op_jgez(cobbel_vm *vm) {
   return COBBEL_OK;
 }
 
+/* going to search for a better way to do operations like this */
+
 int vm_op_add(cobbel_vm *vm) {
-  RT_TODO("NOT IMPLEMENTED");
-  return COBBEL_OK;
+  RT_WARNING("vm_op_add not tested");
+
+  cobbel_object arg1;
+  cobbel_object arg2;
+  cobbel_object sum;
+
+  if (cobbel_stack_pop(vm, &arg1) == COBBEL_ERROR) {
+    return COBBEL_ERROR;
+  }
+
+  if (cobbel_stack_pop(vm, &arg2) == COBBEL_ERROR) {
+    return COBBEL_ERROR;
+  }
+
+  if (arg1.type != arg2.type) {
+    vm_set_error(vm, "type mismatch on addition");
+    return COBBEL_ERROR;
+  }
+
+  int status = COBBEL_OK;
+
+  switch (arg1.type) {
+  case cobbel_u8:
+    sum.type = cobbel_u8;
+    sum.item.u8 = arg1.item.u8 + arg2.item.u8;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  case cobbel_u16:
+    sum.type = cobbel_u16;
+    sum.item.u16 = arg1.item.u16 + arg2.item.u16;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  case cobbel_u32:
+    sum.type = cobbel_u32;
+    sum.item.u32 = arg1.item.u32 + arg2.item.u32;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  case cobbel_u64:
+    sum.type = cobbel_u64;
+    sum.item.u64 = arg1.item.u64 + arg2.item.u64;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  case cobbel_s8:
+    sum.type = cobbel_s8;
+    sum.item.s8 = arg1.item.s8 + arg2.item.s8;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  case cobbel_s16:
+    sum.type = cobbel_s16;
+    sum.item.s16 = arg1.item.s16 + arg2.item.s16;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  case cobbel_s32:
+    sum.type = cobbel_s32;
+    sum.item.s32 = arg1.item.s32 + arg2.item.s32;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  case cobbel_s64:
+    sum.type = cobbel_s64;
+    sum.item.s64 = arg1.item.s64 + arg2.item.s64;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  case cobbel_f32:
+    sum.type = cobbel_f32;
+    sum.item.f32 = arg1.item.f32 + arg2.item.f32;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  case cobbel_f64:
+    sum.type = cobbel_f64;
+    sum.item.f64 = arg1.item.f64 + arg2.item.f64;
+    status = cobbel_stack_push(vm, sum);
+    break;
+  default:
+    vm_set_error(vm, "unknown type");
+    status = COBBEL_ERROR;
+    break;
+  }
+
+  return status;
 }
 
 int vm_op_mul(cobbel_vm *vm) {
-  RT_TODO("NOT IMPLEMENTED");
-  return COBBEL_OK;
+  RT_WARNING("vm_op_mul not tested");
+
+  cobbel_object arg1;
+  cobbel_object arg2;
+  cobbel_object prod;
+
+  if (cobbel_stack_pop(vm, &arg1) == COBBEL_ERROR) {
+    return COBBEL_ERROR;
+  }
+
+  if (cobbel_stack_pop(vm, &arg2) == COBBEL_ERROR) {
+    return COBBEL_ERROR;
+  }
+
+  if (arg1.type != arg2.type) {
+    vm_set_error(vm, "type mismatch on multiplication");
+    return COBBEL_ERROR;
+  }
+
+  int status = COBBEL_OK;
+
+  switch (arg1.type) {
+  case cobbel_u8:
+    prod.type = cobbel_u8;
+    prod.item.u8 = arg1.item.u8 * arg2.item.u8;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  case cobbel_u16:
+    prod.type = cobbel_u16;
+    prod.item.u16 = arg1.item.u16 * arg2.item.u16;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  case cobbel_u32:
+    prod.type = cobbel_u32;
+    prod.item.u32 = arg1.item.u32 * arg2.item.u32;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  case cobbel_u64:
+    prod.type = cobbel_u64;
+    prod.item.u64 = arg1.item.u64 * arg2.item.u64;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  case cobbel_s8:
+    prod.type = cobbel_s8;
+    prod.item.s8 = arg1.item.s8 * arg2.item.s8;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  case cobbel_s16:
+    prod.type = cobbel_s16;
+    prod.item.s16 = arg1.item.s16 * arg2.item.s16;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  case cobbel_s32:
+    prod.type = cobbel_s32;
+    prod.item.s32 = arg1.item.s32 * arg2.item.s32;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  case cobbel_s64:
+    prod.type = cobbel_s64;
+    prod.item.s64 = arg1.item.s64 * arg2.item.s64;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  case cobbel_f32:
+    prod.type = cobbel_f32;
+    prod.item.f32 = arg1.item.f32 * arg2.item.f32;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  case cobbel_f64:
+    prod.type = cobbel_f64;
+    prod.item.f64 = arg1.item.f64 * arg2.item.f64;
+    status = cobbel_stack_push(vm, prod);
+    break;
+  default:
+    vm_set_error(vm, "unknown type");
+    status = COBBEL_ERROR;
+    break;
+  }
+
+  return status;
 }
 
 int vm_op_sub(cobbel_vm *vm) {
-  RT_TODO("NOT IMPLEMENTED");
-  return COBBEL_OK;
+  RT_WARNING("vm_op_sub not tested");
+
+  cobbel_object arg1;
+  cobbel_object arg2;
+  cobbel_object diff;
+
+  if (cobbel_stack_pop(vm, &arg1) == COBBEL_ERROR) {
+    return COBBEL_ERROR;
+  }
+
+  if (cobbel_stack_pop(vm, &arg2) == COBBEL_ERROR) {
+    return COBBEL_ERROR;
+  }
+
+  if (arg1.type != arg2.type) {
+    vm_set_error(vm, "type mismatch on subtraction");
+    return COBBEL_ERROR;
+  }
+
+  int status = COBBEL_OK;
+
+  switch (arg1.type) {
+  case cobbel_u8:
+    diff.type = cobbel_u8;
+    diff.item.u8 = arg2.item.u8 - arg1.item.u8;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  case cobbel_u16:
+    diff.type = cobbel_u16;
+    diff.item.u16 = arg2.item.u16 - arg1.item.u16;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  case cobbel_u32:
+    diff.type = cobbel_u32;
+    diff.item.u32 = arg2.item.u32 - arg1.item.u32;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  case cobbel_u64:
+    diff.type = cobbel_u64;
+    diff.item.u64 = arg2.item.u64 - arg1.item.u64;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  case cobbel_s8:
+    diff.type = cobbel_s8;
+    diff.item.s8 = arg2.item.s8 - arg1.item.s8;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  case cobbel_s16:
+    diff.type = cobbel_s16;
+    diff.item.s16 = arg2.item.s16 - arg1.item.s16;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  case cobbel_s32:
+    diff.type = cobbel_s32;
+    diff.item.s32 = arg2.item.s32 - arg1.item.s32;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  case cobbel_s64:
+    diff.type = cobbel_s64;
+    diff.item.s64 = arg2.item.s64 - arg1.item.s64;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  case cobbel_f32:
+    diff.type = cobbel_f32;
+    diff.item.f32 = arg2.item.f32 - arg1.item.f32;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  case cobbel_f64:
+    diff.type = cobbel_f64;
+    diff.item.f64 = arg2.item.f64 - arg1.item.f64;
+    status = cobbel_stack_push(vm, diff);
+    break;
+  default:
+    vm_set_error(vm, "unknown type");
+    status = COBBEL_ERROR;
+    break;
+  }
+
+  return status;
 }
 
 int vm_op_div(cobbel_vm *vm) {
-  RT_TODO("NOT IMPLEMENTED");
-  return COBBEL_OK;
+  RT_WARNING("vm_op_div not tested");
+
+  cobbel_object arg1;
+  cobbel_object arg2;
+  cobbel_object quot;
+
+  if (cobbel_stack_pop(vm, &arg1) == COBBEL_ERROR) {
+    return COBBEL_ERROR;
+  }
+
+  if (cobbel_stack_pop(vm, &arg2) == COBBEL_ERROR) {
+    return COBBEL_ERROR;
+  }
+
+  if (arg1.type != arg2.type) {
+    vm_set_error(vm, "type mismatch on division");
+    return COBBEL_ERROR;
+  }
+
+  int status = COBBEL_OK;
+
+  switch (arg1.type) {
+  case cobbel_u8:
+    if (arg1.item.u8 == 0) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_u8;
+    quot.item.u8 = arg2.item.u8 / arg1.item.u8;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  case cobbel_u16:
+    if (arg1.item.u16 == 0) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_u16;
+    quot.item.u16 = arg2.item.u16 / arg1.item.u16;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  case cobbel_u32:
+    if (arg1.item.u32 == 0) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_u32;
+    quot.item.u32 = arg2.item.u32 / arg1.item.u32;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  case cobbel_u64:
+    if (arg1.item.u64 == 0) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_u64;
+    quot.item.u64 = arg2.item.u64 / arg1.item.u64;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  case cobbel_s8:
+    if (arg1.item.s8 == 0) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_s8;
+    quot.item.s8 = arg2.item.s8 / arg1.item.s8;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  case cobbel_s16:
+    if (arg1.item.s16 == 0) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_s16;
+    quot.item.s16 = arg2.item.s16 / arg1.item.s16;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  case cobbel_s32:
+    if (arg1.item.s32 == 0) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_s32;
+    quot.item.s32 = arg2.item.s32 / arg1.item.s32;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  case cobbel_s64:
+    if (arg1.item.s64 == 0) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_s64;
+    quot.item.s64 = arg2.item.s64 / arg1.item.s64;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  case cobbel_f32:
+    if (arg1.item.f32 == 0.0f) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_f32;
+    quot.item.f32 = arg2.item.f32 / arg1.item.f32;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  case cobbel_f64:
+    if (arg1.item.f64 == 0.0) {
+      vm_set_error(vm, "division by zero");
+      return COBBEL_ERROR;
+    }
+    quot.type = cobbel_f64;
+    quot.item.f64 = arg2.item.f64 / arg1.item.f64;
+    status = cobbel_stack_push(vm, quot);
+    break;
+  default:
+    vm_set_error(vm, "unknown type");
+    status = COBBEL_ERROR;
+    break;
+  }
+
+  return status;
 }
 
 /* --the dispatch table-- */
